@@ -7,7 +7,7 @@ app.use(express.json());
 
 app.get("/", (req, res) => {
     res.json({
-        message: "Node.js CI/CD Learning Project",
+        message: "Node.js CI/CD Learning Project after pipeline worked!",
         environment: process.env.NODE_ENV || "development"
     });
 });
