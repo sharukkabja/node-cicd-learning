@@ -103,7 +103,7 @@ jobs:
             --instance-ids "$EC2_INSTANCE_ID" \
             --document-name "AWS-RunShellScript" \
             --comment "GitHub Actions deployment" \
-            --parameters '{"commands":["set -e","cd /home/ubuntu/apps/node-cicd-learning","git config --global --add safe.directory /home/ubuntu/apps/node-cicd-learning","git -c safe.directory=/home/ubuntu/apps/node-cicd-learning fetch origin main","git -c safe.directory=/home/ubuntu/apps/node-cicd-learning reset --hard origin/main","npm ci --omit=dev","pm2 restart node-cicd-learning --update-env","pm2 save","curl -fsS http://localhost:3000/health"]}' \
+            --parameters '{"commands":["set -e","export HOME=/home/ubuntu","export GIT_CONFIG_GLOBAL=/home/ubuntu/.gitconfig","cd /home/ubuntu/apps/node-cicd-learning","git config --global --add safe.directory /home/ubuntu/apps/node-cicd-learning","git -c safe.directory=/home/ubuntu/apps/node-cicd-learning fetch origin main","git -c safe.directory=/home/ubuntu/apps/node-cicd-learning reset --hard origin/main","npm ci --omit=dev","pm2 restart node-cicd-learning --update-env","pm2 save","curl -fsS http://localhost:3000/health"]}' \
             --query "Command.CommandId" \
             --output text)
 
