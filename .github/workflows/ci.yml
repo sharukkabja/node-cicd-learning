@@ -33,23 +33,29 @@ jobs:
       - name: Check Node.js syntax
         run: node --check server.js
 
-      # 5. Run tests
-      - name: Run tests
-        run: npm test
-
-      # 6. Verify application starts
-      - name: Verify application
+      # 5. Start application and run integration tests
+      - name: Start application and run tests
         run: |
           node server.js &
           APP_PID=$!
+
           trap 'kill $APP_PID 2>/dev/null || true' EXIT
 
+          echo "Waiting for application..."
+
           for i in {1..10}; do
-            if curl -fsS http://localhost:3000/health; then
-              exit 0
+            if curl -fsS http://127.0.0.1:3000/health; then
+              echo "Application is ready"
+              break
             fi
+
+            if [ "$i" -eq 10 ]; then
+              echo "Application failed to start"
+              exit 1
+            fi
+
             sleep 2
           done
 
-          echo "Application health check failed"
-          exit 1
+          echo "Running tests..."
+          npm test
